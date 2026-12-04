@@ -1,6 +1,6 @@
-// Claude integration module — real Anthropic API client + MCP-style tool definitions.
-// Runs ONLY when ANTHROPIC_API_KEY is set (server route). Without a key the UI shows
-// "not configured" and this code is never called with invented output.
+// Claude triage: calls the Anthropic API with MCP-style tool definitions.
+// runClaudeTriage reads ANTHROPIC_API_KEY from the server environment.
+// Without a key the UI shows "not configured" and this step is skipped.
 
 export interface ClaudeTool {
   name: string;
@@ -26,9 +26,8 @@ export const MCP_TOOLS: ClaudeTool[] = [
   },
 ];
 
-// Local stand-ins for the MCP tools: in a production deployment these would call
-// real policy/task services. They are deterministic and labelled as policy lookups,
-// never presented as Claude output.
+// Local stand-ins for the MCP tools. lookupPolicy returns fixed policy text
+// from the table below; it is not a call to a policy service.
 export function lookupPolicy(category: string): string {
   const policies: Record<string, string> = {
     'Procurement': 'Spending policy: purchases over $500 need manager approval; over $2,000 need finance sign-off.',
