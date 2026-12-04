@@ -10,7 +10,7 @@ metadata:
 spec:
   ingressClassName: nginx
   rules:
-    - host: opsflow-ai.ngaisphere.com
+    - host: opsflow.ngaisphere.com
       http:
         paths:
           - path: /
