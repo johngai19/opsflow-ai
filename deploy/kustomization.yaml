@@ -7,4 +7,4 @@ resources:
   - ingress.yaml
 images:
   - name: ghcr.io/johngai19/opsflow-ai
-    newTag: sha-0000000
+    newTag: sha-1166b32
