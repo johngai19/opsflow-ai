@@ -5,6 +5,7 @@ resources:
   - deployment.yaml
   - service.yaml
   - ingress.yaml
+  - issuer.yaml
 images:
   - name: ghcr.io/johngai19/opsflow-ai
     newTag: sha-26d9af5
